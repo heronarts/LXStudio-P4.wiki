@@ -1,6 +1,6 @@
 ## Overview
 
-One layer above the [[Parameter|Learning LX: Parameters]] is [LXModulator](http://lx.studio/api/heronarts/lx/modulator/LXModulator.html). A modulator is a specialized type of parameter with a value that automatically changes over time. Modulators are [runnable components](http://lx.studio/api/heronarts/lx/LXRunnableComponent.html), which means that their operation can be started and stopped, and that a modulator itself may have its own parameters which control its operation.
+One layer above the [[Parameter|Learning LX: Parameters]] is [LXModulator](http://lx.studio/api/heronarts/lx/modulator/LXModulator.html). A modulator is a specialized type of parameter with a value that automatically changes over time. Modulators are [runnable components](http://lx.studio/api/heronarts/lx/LXRunnableComponent.html), which means that their operation can be started and stopped. A modulator may also have registered parameters that control its own operation.
 
 ## Types of Modulators
 
