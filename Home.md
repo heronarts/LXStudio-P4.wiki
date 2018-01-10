@@ -6,6 +6,6 @@ LX is a simple but powerful framework for developing real-time, point-based anim
 * [[Modulators|Learning LX: Modulators]]: values which change over time, either algorithmically or based upon some other data
 * [[Components|Learning LX: Components]]: an object in the system which utilizes a set of parameters and modulators to perform some task, e.g. an animation pattern
 
-With a basic understanding of those in hand, you're ready for animation: [[Writing an LXPattern]]
+With a basic understanding of those, you're ready for animation: [[Writing an LXPattern]]
 
 For a deeper dive into the library structure, consult the [Javadoc API reference &rarr;](http://lx.studio/api/)
