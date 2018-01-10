@@ -3,11 +3,11 @@
 One of the most fundamental concepts in LX is the [LXParameter](http://lx.studio/api/heronarts/lx/parameter/LXParameter.html) interface. An LXParameter can be thought of as a smart variable. Like a variable, it holds a value which can be set and retrieved. But an LXParameter has some important additional features:
 * A path that identifies this parameter in the larger LX program structure
 * A label, description, and options that specify how it should function in a UI
-* In the case of [LXListenableParameter](http://lx.studio/api/heronarts/lx/parameter/LXListenableParameter.html), the ability to notify registered listeners to changes in value
-* In the case of [LXNormalizedParameter](http://lx.studio/api/heronarts/lx/parameter/LXNormalizedParameter.html), a well-defined bounded range
+* The ability to notify registered listeners to changes in value ([LXListenableParameter](http://lx.studio/api/heronarts/lx/parameter/LXListenableParameter.html))
+* A well-defined bounded range ([LXNormalizedParameter](http://lx.studio/api/heronarts/lx/parameter/LXNormalizedParameter.html))
 * The ability to be easily mapped to UI components, MIDI controllers, or OSC messages
 
-The following sections describe the most important parameter types.
+The following sections describe the most important parameter types and the main ways of working with parameters. 
 
 ## Common Parameter Types
 
@@ -57,7 +57,7 @@ parameter.getValuei();
 ```
 
 ### CompoundParameter ###
-Perhaps the most important parameter type, the [CompoundParameter](http://lx.studio/api/heronarts/lx/parameter/CompoundParameter.html) is very similar to a BoundedParameter, with the special ability to have its value automated by a [[Modulator|Learning LX: Modulators]]. The name of the class refers to the parameter's ability to combine values in this way. When [[writing a pattern|Writing an LXPattern]], you should almost always use CompoundParameter instead of BoundedParameter, as this opens up interesting modulation possibilities.
+Perhaps the most important parameter type, the [CompoundParameter](http://lx.studio/api/heronarts/lx/parameter/CompoundParameter.html) is very similar to a [BoundedParameter](http://lx.studio/api/heronarts/lx/parameter/BoundedParameter.html), with the special ability to have its value automated by a [[Modulator|Learning LX: Modulators]]. The name of the class refers to the parameter's ability to combine values in this way. When [[writing a pattern|Writing an LXPattern]], you should almost always use [CompoundParameter](http://lx.studio/api/heronarts/lx/parameter/CompoundParameter.html) instead of [BoundedParameter](http://lx.studio/api/heronarts/lx/parameter/BoundedParameter.html), as this opens up interesting modulation possibilities.
 
 ```
 // Syntax looks just like other bounded parameters
@@ -76,12 +76,9 @@ FunctionalParameter parameter = new FunctionalParameter() {
 };
 ```
 
-
-
 ## Listening to Parameters
 
-Any parameter which implements the [LXListenableParameter](http://lx.studio/api/heronarts/lx/parameter/LXListenableParameter.html) interface may be easily registered for callbacks as follows:
-
+Any parameter which implements the [LXListenableParameter](http://lx.studio/api/heronarts/lx/parameter/LXListenableParameter.html) interface may be easily registered for callbacks. Callbacks are only triggered when the value actually changes. A special method may be used to force notification.
 ```
 BoundedParameter parameter = new BoundedParameter("test", 0);
 
@@ -100,6 +97,54 @@ parameter.setValue(1.);
 // Listener is explicitly triggered, even though no change is value
 parameter.bang();
 ```
+## Registering Parameters
+Parameters should be registered with the [[component|Learning LX: Components]] they belong to in the component's constructor. A path is specified, unique to the scope of this component, that controls storage of the parameter. A parameter may not be registered to more than one component.
+```
+public class MyPattern extends LXPattern {
+
+  public final CompoundParameter value = new CompoundParameter("Val", 5, 0, 10)
+    .setDescription("An arbitrary value used by this pattern.");
+  
+  public MyPattern(LX lx) {
+    super(lx);
+    addParameter("value", this.value);
+  }
+  ...
+}
+```
 ## Specifying Parameter UI
+The key advantages of using parameters to hold program state is that LX Studio can automatically create UI for them, display their values in human-readable fashion, store them in project files, and map them to MIDI controllers or OSC messages.
 
+### Description
+```
+// All parameters should have a helpful description set to educate the user
+parameter.setDescription("Useful text that explains the parameter");
+```
 
+### Units
+```
+// Customize display of the value in common units
+parameter.setUnits(LXParameter.Units.MILLISECONDS);
+parameter.setUnits(LXParameter.Units.DECIBELS);
+parameter.setUnits(LXParameter.Units.HERTZ);
+```
+
+### Polarity
+```
+// A knob for this parameter fills itself up from low to hi (e.g. Volume)
+parameter.setPolarity(LXParameter.Polarity.UNIPOLAR);
+
+// A knob for this parameter draws with a center point (e.g. Left/Right)
+parameter.setPolarity(LXParameter.Polarity.BIPOLAR);
+```
+
+### Formatter
+```
+// Use a custom formatter to display the parameter's value
+parameter.setFormatter(new LXParameter.Formatter() {
+  public String format(double value) {
+    // Render the value for the UI
+  }
+});
+
+```
