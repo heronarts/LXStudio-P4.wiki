@@ -10,4 +10,14 @@ LX is a simple but powerful framework for developing real-time, point-based anim
 
 Next, you're ready for animation: [[Writing an LXPattern]]
 
+### Developing your Model
+
+Soon to come, documentation of how to write your own LXModel object to represent your particular lighting sculpture and its components...
+
+### Mapping your Hardware
+
+LX supports a variety of common lighting control protocols, such as ArtNet, OPC, etc. The [LXOutput package](http://lx.studio/api/heronarts/lx/output/package-summary.html) contains a variety of classes representing output types and datagrams. For a basic guide on how to use these classes: [[Mapping Outputs]]
+
+### Learn More
+
 For a deeper dive into the library structure, consult the [Javadoc API reference &rarr;](http://lx.studio/api/)
