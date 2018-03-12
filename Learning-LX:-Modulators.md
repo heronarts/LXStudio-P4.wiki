@@ -8,7 +8,7 @@ One layer above the [[Parameter|Learning LX: Parameters]] is [LXModulator](http:
 
 The most basic types of modulators are the LFO family. LFO denotes [Low Frequency Oscillation](https://en.wikipedia.org/wiki/Low-frequency_oscillation), a common concept in audio synthesis which is also extremely useful in animation.
 
-```
+```java
 // A sinusoidal wave that oscillates from 0 to 1 every 2500 milliseconds
 SinLFO lfo = new SinLFO("Sin Wave", 0, 1, 2500);
 
@@ -32,7 +32,7 @@ SawLFO lfo = new SawLFO("Saw Wave", 5, 15, 3000);
 
 Modulators must belong to an [LXModulationComponent](http://lx.studio/api/heronarts/lx/LXModulationComponent.html). They should be registered in the component's constructor.
 
-```
+```java
 public class MyPattern extends LXPattern {
 
   public final SinLFO lfo = new SinLFO("Oscillation", 0, 1, 2500);
@@ -52,7 +52,7 @@ public class MyPattern extends LXPattern {
 
 Modulators have a set of methods that control their operation.
 
-```
+```java
 // Starts the modulator
 modulator.start();
 
