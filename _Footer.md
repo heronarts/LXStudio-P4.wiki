@@ -1,1 +1,1 @@
-@copy; 2018 Heron Arts LLC
+&copy; 2018 [LX Studio](http://lx.studio/)
